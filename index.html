@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Physics Simulation</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui,sans-serif; background: #10141d; color: #f2f4f7; }
+main { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+canvas { display: block; width: 100%; height: auto; touch-action: none; background: #060807; }
+#cell-sim > div:first-child { position: relative; }
+#field { height: clamp(26rem,60svh,38rem); }
+#feedback { position: absolute; bottom: .75rem; left: .75rem; padding: .25rem .5rem; background: #111915; color: #d5ffa9; pointer-events: none; }
+#feedback:empty { display: none; }
+button { margin: .5rem .5rem 0 0; padding: .4rem .75rem; cursor: pointer; }
+output { margin-right: .75rem; }
+</style>
+<main><h1>Body Physics Simulation</h1>
+    <p class="mb-4">
+      This version replaces the Kinect gaming camera with the MacBook’s built-in
+      camera. Windows PCs have not yet been tested.
+    </p>
+    <canvas
+      id="body-stage"
+      class="block h-auto w-full touch-none rounded-sm border border-border bg-background"
+      width="960"
+      height="540"
+      aria-label="Falling shapes collide with a silhouette"></canvas>
+    <video id="body-camera" muted playsinline hidden></video>
+    <div class="mt-4 flex flex-wrap gap-3">
+      <button
+        id="body-start"
+        type="button"
+        class="focus-outline cursor-pointer rounded-sm border border-border px-3 py-2 hover:text-accent"
+        >Enable Camera</button
+      >
+      <button
+        id="body-demo"
+        type="button"
+        class="focus-outline cursor-pointer rounded-sm border border-border px-3 py-2 hover:text-accent"
+        >Pointer Demo</button
+      >
+      <button
+        id="body-clear"
+        type="button"
+        class="focus-outline cursor-pointer rounded-sm border border-border px-3 py-2 hover:text-accent"
+        >Clear Shapes</button
+      >
+    </div>
+    <p id="body-status" class="mt-3" role="status">
+      Move your pointer across the canvas to catch falling shapes.
+    </p>
+    <p class="mt-6 text-sm opacity-80">
+      Based on Amnon Owed's Kinect Physics example for Processing (2015).
+    </p>
+  </main>
+<script type="module" src="./body-physics.js"></script>
+</html>
